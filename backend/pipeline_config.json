@@ -1,0 +1,58 @@
+{
+  "chunk_size": 1000,
+  "chunk_overlap": 50,
+  "k": 5,
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "device": "cpu",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com",
+  "temperature": 0.7,
+  "max_tokens": 4096,
+  "timeout": 90.0,
+  "max_retries": 0,
+  "retrieval_only": false,
+  "neighbor_radius": 1,
+  "retriever": "rrf_rerank",
+  "candidate_k": 20,
+  "retrieval_text_mode": "raw",
+  "retrieval_text_policy": "raw_v1",
+  "generation_requested": true,
+  "bm25_settings": {
+    "k1": 1.5,
+    "b": 0.75,
+    "epsilon": 0.25,
+    "tokenizer": "zh_jieba_search_ascii_identifiers_v1",
+    "candidate_policy": "token_overlap_only",
+    "tie_break": "chunk_id_ascending"
+  },
+  "rrf_settings": {
+    "rank_constant": 60,
+    "per_route_k": 20,
+    "final_seed_k": 5,
+    "weights": {
+      "vector": 1.0,
+      "bm25": 1.0
+    },
+    "tie_break": "chunk_id_ascending"
+  },
+  "rerank_settings": {
+    "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "max_length": 512,
+    "batch_size": 1,
+    "device": "cpu",
+    "dtype": "float32",
+    "score_kind": "cross_encoder_logit",
+    "truncation": "sliding_full_passage_only_second_windows",
+    "candidate_pool": "full_rrf_union_before_top_k",
+    "windowing": {
+      "strategy": "sliding_token_windows",
+      "overlap_tokens": 64,
+      "aggregation": "max",
+      "tie_break": "first_window"
+    }
+  },
+  "corpus_manifest_sha256": "d9dde1b5e1df79513d4ec32b89e0d3fb1d3219c618728dede4256193c5a45ed4",
+  "context_format": "numbered_evidence",
+  "citation_id_policy": "final_context_order_S"
+}

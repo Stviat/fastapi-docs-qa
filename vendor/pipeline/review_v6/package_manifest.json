@@ -1,0 +1,16 @@
+{
+  "version": 5,
+  "files": {
+    "EVIDENCE_POLICY.txt": "5deefd8e5a6f1768688c1eaf29ee05b9386ed1ffab87d39761552be4f15b27a4",
+    "GENERATION_PROMPT.txt": "1e3232972f7d6a089cbcfaddbaa38f1e489bee3b317f7b7f9100bfd7deb222d2",
+    "REVIEW_PROMPT.txt": "f48a18330769d380c898df1ea6cf3c8a12d5198e4ea773cc6bd1f3d6facb3c2b",
+    "evidence_contract.py": "79b9a511f4df4ed4ec719c384c2940a7a2a6b147378b6e5445203b4bcced64e2",
+    "excerpt_format.py": "ead33dd1d001d9716f2243d35cea1a924b7dce5cfa8a9c522dde3fbfed8a46ef",
+    "legacy_review.py": "9909e722a8ca1fe8f973012bc795e84161dbabac66c6da4d1d10a954ee2e4447",
+    "note_contract.py": "39fafd8aade4f8d22ba72a3fec25020d9b8f6be39ec14fae736f0846d1aaba4c",
+    "quote_policy.py": "ca6ffc90d817ff2b83919ae79803d125b58ba1ce7ba98f9aa4cebf3e64de4732",
+    "review_answers.py": "516c6751000cf3da47c071e7d220ba4e7c2569c493f913f7a1d45ad9dd50cc87",
+    "review_format.py": "c576f28f5aee1fb0330e3708dd7a22bf028637afe27790ba0a9d0b5e8f37b31f",
+    "validation_feedback.py": "8194f25f1f6b16366868e8b74371db06aed175822c6129262653d55314742e99"
+  }
+}

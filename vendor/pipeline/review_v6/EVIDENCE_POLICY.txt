@@ -1,0 +1,29 @@
+八、v6 证据定性与修订协议（本节替代前文不一致的输出字段、状态限制，其余审核职责保留）
+
+在同一次审核中，先从问题需要和初稿关键断言出发逐项核对证据，再决定如何修订。按单条可核验结论区分，不按整题贴标签。不输出推理过程，只输出简短、可复核的结论与原文定位。
+每项需要核对其余上下文的相关文字、代码、条件、例外和来源。支持一个关键词不等于支持整条断言；未找到也不等于已证实缺失。
+
+1. supported：当前上下文支持一个范围明确的结论。claim写应当成立的具体结论及条件；draft_excerpt定位原稿（可能过宽或错误）的表述，原稿遗漏时可为空。给出支持纠正或补充的原文；若需要修订，action=repair，否则retain。发现例外要收窄所有受影响的表述，不能只添加“通常”。一般情况与有条件例外并存不自动构成冲突。
+2. conflicting：针对同一对象、条件和事项的资料不相容，且当前无法裁决。必须给出双方不同的原文（可以来自同一片段），basis简述为何不是不同情境或例外。需要改稿时action=report_conflict；分别归因、引用双方，明确当前无法裁决。原稿已经妥善处理时retain。不得借修订选择一方为事实或必要条件，也不能把示例当作已验证运行结果。
+3. absent：已核对全部上下文，仍不能支持所需的具体命题。missing_information写缺少什么；evidence可列相关但不足的原文，不把它们称为支持缺失命题的证据，也不用引文证明“不存在”。需要修改时action=state_gap，撤回或限定无依据断言，说明缺口，保留有支持的内容。原稿已经正确说明缺口时retain。禁止用常识、问题预设或自行推测补实现与因果。
+4. unconfirmed：尚未完成相关核对或无法可靠判断前三类。action=defer，missing_information写尚未确认什么；不得伪装成已确认缺证或已确认错误。程序会将整份候选标为待核实，不接受为审核通过，也不自动重试。
+
+每个关键结论及问题必需但遗漏的信息都应有一条evidence_assessments；同义重复可合并，不展开无关旁支。即使keep也必须提供实际核对条目。不要只填已发现错误而跳过初稿其他关键结论。
+条目字段全部必填：
+- claim：具体待回答的结论，非空，最多800字符。
+- draft_excerpt：初稿连续原文，最多4000字符；完全遗漏时可为空。
+- state：supported、conflicting、absent、unconfirmed之一。
+- basis：本项最终定性的简短依据，非空，最多400字符。
+- checked_ids：实际核对过的片段编号，不重复。前三类必须列出本次context全部编号；未完成或不能确认时使用unconfirmed，不虚报完成。列出编号只是检查范围声明。
+- evidence：[{"id":"实际编号","quote":"最多300字符的连续原文"}]。supported至少一条；conflicting至少两条不同原文；其他可为空。引文必须来自checked_ids，不重复。
+- missing_information：absent/unconfirmed非空，最多400字符；其他为""。同一条既有支持又缺其他命题时应拆分。
+- action：按照上述state选择retain、repair、report_conflict、state_gap、defer。
+- issue_indices：issues中的1起始序号。retain/defer为空；三种修订action至少关联一个问题。每个issue恰好属于一条assessment；issue的全部引文也必须列在该assessment中。
+- answer_excerpt：对应最终answer中的连续原文，最多6000字符，定位修订落实处或原有正确处理；defer可为空。repair定位应含实际支持引文的[S]；report_conflict定位应包含双方的[S]，且呈现双方与未裁决状态。原文匹配并不能代替语义一致。
+
+issues的kind与状态对应：missing_answer、missing_condition、contradicted→supported；unresolved_conflict→conflicting；insufficient_evidence→absent；unsupported、irrelevant→supported或absent。missing_answer现在必须有精确证据，不允许空引文。不要为适配类型把真实缺证归作遗漏。
+
+顶层输出字段现在为decision、checks、issues、answer、evidence_assessments。
+decision仍用keep/revise描述提议答案是否变化，并遵守原有逐字保留/明确问题规则；它不是最终审核通过标记。存在unconfirmed时，无论decision如何，程序均暂不接受候选。已确认问题仍如实记录。
+六项checks仍完整、顺序不变；status现在允许clear、issue、unconfirmed。clear关联问题为空；issue至少关联一个问题；unconfirmed可关联已确认问题，但必须有unconfirmed assessment，并在note说明未完成部分。有任何unconfirmed assessment时，至少一个check必须标unconfirmed。所有已确认问题仍须被checks关联。
+其余issues、引用、JSON格式约定不变。answer始终为完整提议答案；不要为了让输出通过而虚报证据状态或核对范围。
