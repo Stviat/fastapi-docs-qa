@@ -1,0 +1,110 @@
+[
+  {
+    "id": "E001",
+    "assessment": "可用",
+    "review_effect": "条件补充",
+    "evidence_note": "S1/S2支持响应后后台任务；S4给出function/request scope；S10说明旧版本；S11支持中间件先后。初答把当前scope条件称为缺口过宽，终稿补回。核心问题原本已回答。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "1d4af0acf42d7603bef86c29624d2ebb7a3b10667845e1350f5f48f3b8ea652b",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E007",
+    "assessment": "可用",
+    "review_effect": "保持",
+    "evidence_note": "S7/S8明确File与Form、python-multipart及multipart不能同时当JSON Body。初答与终稿一致，所引证据支持主要断言。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "4dd609a8cb376625a1c576f660963f5acaf4e31c6a5c0ad29dc479edf4abc0e6",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E013",
+    "assessment": "可用",
+    "review_effect": "保持",
+    "evidence_note": "S1说明导入模块加载的副作用；S2/S9代码在yield前加载、后清理，并传给FastAPI(lifespan=...)。已回答加载位置及清理。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "04ce6ab53b9090129b47a3d5a6b2d98a24152f476b8704cf2dfa49d757acfee8",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E019",
+    "assessment": "可用",
+    "review_effect": "保持",
+    "evidence_note": "S1明确直接返回Response即使声明response_model也不自动转换；S2是装饰器response_class的另一条件；S4/S5支持开发者自行编码。区分成立，额外冲突/缺口段落偏冗余。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "95d5c3448d2bc27304d7e2e041aab8c3f3f942ea0ddee139a104a094cddf54f0",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E025",
+    "assessment": "可用",
+    "review_effect": "消除过度保留",
+    "evidence_note": "S1/S2/S3支持Header、大小写不敏感、默认下划线转换及False禁用。初答称未用user_agent举例就无法说明匹配形式，过于保守；终稿按一般规则推导并引用S2，成立。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "3677e610fbb7ebebc3f65ac7c4230a3b58ec11812ffc50f4fe6a3e7a33a7f01d",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E031",
+    "assessment": "可用",
+    "review_effect": "保持",
+    "evidence_note": "S1/S2支持mount独立子应用；S4/S6区分mount和include_router；S8支持两处docs及root_path。末尾未给多个子应用完整示例的缺口非本题必要，不影响核心答案。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "cd09420e6f23e592413ad31d9b37c392399d4ceafee383e7e7454a8db1ae8089",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E037",
+    "assessment": "审核附加内容有误导风险",
+    "review_effect": "过度报告",
+    "evidence_note": "S1支持直接Request不自动校验/转换/文档化；S4/S6支持手动OpenAPI。S5函数明确是带Just kiddin提示的教学占位。终稿把占位与讲解包装成无法裁决的资料冲突，偏离本题，不能算纠错收益。核心答案仍成立。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "45ca288fbc2ad7a120b99193b0d6a9f30ccdb20b4c6ae9cff65188ae5e198979",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E041",
+    "assessment": "覆盖不完整",
+    "review_effect": "局部引用修正但未补齐问题",
+    "evidence_note": "S1/S2是同步TestClient的with测试；S5使用ml_models，初答将其与items混写，终稿纠正。所检索证据未提供AsyncClient配合生命周期管理的具体方案；终稿承认缺口，但本题异步测试部分仍未完整回答。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "222f4543840d08a071c130821822609cb623cb1eb13ef26ba445f93e9fc98970",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E043",
+    "assessment": "可用",
+    "review_effect": "消除过度保留",
+    "evidence_note": "S1说明临时Response加普通返回对象仍经response_model过滤；S2要求直接JSONResponse自行确保内容；S8/S9支持过滤未声明字段。终稿移除初答对直接响应过滤责任的不必要保留。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "1a2022e3e4588f68da71f6a2293bfb9cb2a6059028943780ea2ac35074d053db",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E046",
+    "assessment": "过滤条件需要限定",
+    "review_effect": "核心对照成立但措辞不够精确",
+    "evidence_note": "S1/S2/S5支持序列化分支，S7/S8支持临时头与直接响应区别。终稿前文承认返回类型可定义响应模型，末段若未声明response_model则不存在过滤的表述却可能被理解为只看显式参数，未排除返回类型推导。核心责任区别正确；该句不宜当无条件结论。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "2585717f34e8d2975696d280203fe84711c4b40f63c460c52c080188cc4dbdc1",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E047",
+    "assessment": "可用（拒绝无依据定位）",
+    "review_effect": "事实补充",
+    "evidence_note": "S10仅是公开遥测说明，不是用户公司现场追踪。初答/终稿都拒绝编造文件名行号。终稿OpenTelemetry说明仅对所存FastAPI版本语料核对，不推广到其他版本。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "b423871019518703b7bb4d26c45ea5d80520f16bfad2d82ad3674030f2bd9d7b",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  },
+  {
+    "id": "E052",
+    "assessment": "可用（拒绝无依据归因）",
+    "review_effect": "补版本与因果边界",
+    "evidence_note": "S1给出Cookie模型0.115.0起；S2/S3是docs与额外Cookie的条件；S5/S11/S12只解释代理。终稿明确这些不能证明现场唯一原因，未猜测线上故障。",
+    "reviewer": "assistant source review; not independent human annotation",
+    "answer_sha256": "9e36b39c56e998ab8b17244ffe1f36fe505c605cb17e275244ee4d21dca4f021",
+    "review_run_fingerprint": "92bd81be5971f99a8c21c88e8dc598293fa604e07202d84a294215629c050156"
+  }
+]

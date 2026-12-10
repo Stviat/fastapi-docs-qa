@@ -107,6 +107,9 @@ class ServiceTests(unittest.TestCase):
             job=self.wait_done(c,key)
             self.assertEqual(engine.last_job['answer_model'],'deepseek-v4-pro')
             self.assertEqual(job['review_model'],'deepseek-flash')
+            self.assertEqual(job['review_mode'],'full')
+            self.assertEqual(c.post('/api/jobs',json={**body,'review_mode':'bounded'},headers=headers).status_code,409)
+            self.assertEqual(c.post('/api/jobs',json={**body,'review_mode':'invented'},headers=headers).status_code,422)
             self.assertEqual(c.post('/api/jobs',json={**body,'answer_model':'deepseek-flash'},headers=headers).status_code,409)
         app.state.store.db.close()
 

@@ -25,3 +25,4 @@ verification/
 vendor/pipeline/review_v6/inputs/
 **/examples.json
 public/library/
+evaluation-results/

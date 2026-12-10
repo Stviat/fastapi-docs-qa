@@ -100,6 +100,7 @@ function App({data}) {
   const [mobileNav, setMobileNav] = useState(false);
   const [filter, setFilter] = useState('');
   const [reviewTab, setReviewTab] = useState('A');
+  const [reviewMode, setReviewMode] = useState('full');
   const [copied, setCopied] = useState(false);
   const dialog = useRef(null), settings=useRef(null);
   const answerRef = useRef(null);
@@ -115,7 +116,7 @@ function App({data}) {
     if(!input)return;
     if(!canSubmit)return;
     setSending(true);
-    const selection={question:input,answer_model:answerModel,review_model:reviewModel,review_effort:effortValue||null,provider_config_id:health.provider?.config_id};
+    const selection={question:input,answer_model:answerModel,review_model:reviewModel,review_effort:reviewMode==='full' ? effortValue||null : null,review_mode:reviewMode,provider_config_id:health.provider?.config_id};
     if(!pendingRequest.current || Object.entries(selection).some(([k,v])=>pendingRequest.current[k]!==v))pendingRequest.current={...selection,request_id:crypto.randomUUID()};
     try {
       const value=await getJson('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json','X-Atlas-Request':'1'},body:JSON.stringify(pendingRequest.current)});
@@ -162,7 +163,7 @@ function App({data}) {
             <div className="source-grid">{current.sources.slice(0,4).map(s => <button key={s.citation_id} className="source-card" onClick={() => openEvidence(s.citation_id)}><div><span className="source-number">{s.citation_id}</span><span>{kindOf(s)}</span><ArrowUpRight size={13}/></div><strong>{titleOf(s)}</strong><small>{s.source_type==='user_upload' ? (s.library_number+' · '+s.category_label) : s.source ? new URL(s.source).hostname : '固定语料'}</small></button>)}</div>
             <div className={'review-status ' + (!current.final ? 'warning' : '')}><ShieldCheck size={16}/><strong>{statusNames[current.status] || current.status}</strong><span>{['queued','running'].includes(current.status) ? phaseNames[current.phase] + ' · 可离开此页，任务会继续保存' : current.final ? '审核已返回，仍可沿引用核对原文' : current.draft ? '审核终稿未就绪，以下保留首次回答' : (current.error || '尚无回答')}</span></div>
             {current.live && <div className="run-actions"><span>{current.elapsed_seconds ? `用时 ${current.elapsed_seconds} 秒` : '每个问题独立检索，不自动引用上轮对话'}</span><a href={'/api/jobs/'+current.id+'/export'} download>导出完整记录 .md</a></div>}
-            {current.live && <p className="model-record">本次回答：{current.answer_model || current.provenance?.config?.model || '未记录'} · 审核：{current.review_model || '未记录'} · 审核推理：{current.review_effort || '接口默认'}</p>}<div className="answer-heading"><span><span className="answer-mark"><Search size={16}/></span>{answerTab === 'draft' || !current.final ? '首次回答' : '回答'}</span><button className="icon-button" aria-label="复制回答" onClick={copy}>{copied ? <Check size={16}/> : <Copy size={16}/>}</button></div>
+            {current.live && <p className="model-record">本次回答：{current.answer_model || current.provenance?.config?.model || '未记录'} · 审核：{current.review_model || '未记录'} · {current.review_mode==='bounded' ? '限额审核（实验）' : `完整审核 · 推理：${current.review_effort || '接口默认'}`}{current.review_budget ? ` · 实际调用 ${current.review_budget.provider_calls} 次` : ''}</p>}<div className="answer-heading"><span><span className="answer-mark"><Search size={16}/></span>{answerTab === 'draft' || !current.final ? '首次回答' : '回答'}</span><button className="icon-button" aria-label="复制回答" onClick={copy}>{copied ? <Check size={16}/> : <Copy size={16}/>}</button></div>
             <div className="markdown"><Markdown remarkPlugins={[remarkGfm,citationPlugin]} components={mdComponents}>{displayed || (current.status==='running' || current.status==='queued' ? '正在处理你的问题，首次回答生成后会先显示在这里。' : '本次没有可显示的回答。')}</Markdown></div>
             <details className="review-details"><summary><ShieldCheck size={16}/>查看 A/B 审核与合并记录<ChevronDown size={15}/></summary><div className="review-inner"><div className="review-tabbar">{['A','B','merge'].map(key => <button key={key} className={reviewTab === key ? 'active' : ''} onClick={() => setReviewTab(key)}>{key === 'merge' ? '合并' : key + ' 审核'}</button>)}</div><p className="muted">各阶段实际返回的审核记录；审核意见本身也可能误判。</p><pre>{reviewText(current.review[reviewTab])}</pre></div></details>
             <p className="answer-footnote">来源编号只属于当前问题。引用可以回查依据，审核不保证答案完全正确。</p>
@@ -170,8 +171,9 @@ function App({data}) {
           <div className="composer-wrap"><ComposerPrimitive.Root className="composer"><ComposerPrimitive.Input rows={2} placeholder={current ? '提出一个新问题（独立检索）…' : '你想了解 FastAPI 的什么？'} aria-label="问题输入"/><div className="composer-bottom"><div className="model-controls">
               <ModelPicker label="回答" value={answerModel} models={modelOptions} onChange={setAnswerModel} disabled={sending}/>
               <ModelPicker label="审核" value={reviewModel} models={modelOptions} onChange={setReviewModel} disabled={sending}/>
-              <label className="effort-picker">审核推理<select aria-label="审核推理强度" value={effortValue} onChange={e=>setReviewEffort(e.target.value)} disabled={sending||!levels.length}>
-                <option value="">{reviewInfo?.default_effort ? `接口默认（${reviewInfo.default_effort}）` : reviewInfo&&!reviewInfo.effort_known?'默认（无档位信息）':'使用接口默认'}</option>
+              <label className="effort-picker">审核方式<select aria-label="审核方式" value={reviewMode} onChange={e=>setReviewMode(e.target.value)} disabled={sending}><option value="full">完整审核（默认）</option><option value="bounded">限额审核（最多 5 次，可能未完成）</option></select></label>
+              <label className="effort-picker">审核推理<select aria-label="审核推理强度" value={reviewMode==='bounded'?'':effortValue} onChange={e=>setReviewEffort(e.target.value)} disabled={sending||!levels.length||reviewMode==='bounded'}>
+                <option value="">{reviewMode==='bounded' ? '限额模式（DeepSeek 关闭思考）' : reviewInfo?.default_effort ? `接口默认（${reviewInfo.default_effort}）` : reviewInfo&&!reviewInfo.effort_known?'默认（无档位信息）':'使用接口默认'}</option>
                 {levels.map(level=><option key={level} value={level}>{level}</option>)}
               </select></label>
               

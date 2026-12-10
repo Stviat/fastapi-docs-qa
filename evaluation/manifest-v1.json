@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "count": 52,
+  "corpus_sha256": "f55be76fb21043924096e58adbcf3380ad45959f21afb64bd1b1cabc56208647",
+  "dataset_sha256": "f58ec81a14947f1cd8abd6f25296868385cc2063dfec654c98bc69fb17235b30",
+  "label_source": "assistant authored from bundled source; independent human review pending",
+  "split": "evaluation-only; do not train or tune on these labels",
+  "dependent_families": true,
+  "created": "2026-12-10"
+}

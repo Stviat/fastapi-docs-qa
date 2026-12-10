@@ -7,6 +7,7 @@ import sys
 import time
 from .settings import api_key
 from .provider import call_review, review_payload
+from .review_budget import ReviewBudget
 
 
 def load_module(name, path):
@@ -57,7 +58,7 @@ class PipelineEngine:
         (snap / 'ab_prompt_source.py').write_bytes(ab_raw)
         (snap / 'REVIEW_PROMPT.txt').write_text(self.base, encoding='utf-8')
         adapter_hashes = {}
-        for name in ('engine.py','provider.py','catalog.py','settings.py','library.py'):
+        for name in ('engine.py','provider.py','catalog.py','settings.py','library.py','review_budget.py'):
             content=(Path(__file__).parent/name).read_bytes()
             (snap/('adapter_'+name)).write_bytes(content)
             adapter_hashes[name]=self.full.review.legacy.digest(content)
@@ -122,8 +123,9 @@ class PipelineEngine:
         answer_model,review_model = job['answer_model'],job['review_model']
         base,key = self.catalog.credentials(job['provider_config_id'])
         effort = job.get('review_effort')
+        mode = job.get('review_mode', 'full')
         config = {**self.config, 'model':answer_model, 'review_model':review_model,
-                  'base_url':base, 'review_effort':effort, 'provider_config_id':job['provider_config_id'],
+                  'base_url':base, 'review_effort':effort, 'review_mode':mode, 'provider_config_id':job['provider_config_id'],
                   'library_index':getattr(self,'index_info',{})}
         limit = job['answer_model_info'].get('max_output_tokens')
         if limit:
@@ -165,10 +167,12 @@ class PipelineEngine:
         review = self.full.review
         original_stage = self.full.ab_review.run_stage
         stage_results = {}
+        budget = ReviewBudget(mode)
 
         def tracked_stage(record, payload, provider, stage, *args, **kwargs):
             emit(phase='review_' + stage)
             payload = review_payload(payload,effort,job['review_model_info'],base)
+            payload = budget.payload(payload,base)
             value = original_stage(record, payload, provider, stage, *args, **kwargs)
             stage_results[stage] = public_stage(value)
             emit(review=dict(stage_results))
@@ -179,7 +183,7 @@ class PipelineEngine:
         try:
             final = self.full.ab_review.process_ab(result, review_model, self.base,
                 self.full.effective_review_prompt(self.base),
-                lambda payload: call_review(payload, key, base, review.TIMEOUT, review.legacy),
+                lambda payload: budget.invoke(lambda p,t: call_review(p,key,base,t,review.legacy), payload, review.TIMEOUT),
                 # Internal builder compatibility only; tracked_stage replaces it
                 # with the selected API-advertised effort before any request.
                 effort='low', repair_attempts=1)
@@ -188,5 +192,6 @@ class PipelineEngine:
         emit(status=final['status'], phase='finished', final=final.get('reviewed_answer'),
             review={k:public_stage(v) for k,v in final.get('stages', {}).items()},
             error=final.get('error'), review_usage=final.get('usage'),
+            review_budget=budget.summary(),
             review_seconds=final.get('review_seconds'), review_api_calls=final.get('api_calls_attempted'),
             uncertainties=final.get('uncertainties', []), delivery_status=final.get('delivery_status'))

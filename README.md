@@ -1,5 +1,7 @@
 # FastAPI 文档问答
 
+> 当前封版：**2026-12-10**。[最终验收与已知限制](docs/closeout-20261210.md)。下文较早的评测保留原版本与样本范围。
+
 用中文提问，在 FastAPI 文档、源码和历史 Issue 中查找依据，点击回答里的 `[S1]` 等编号就能读到对应原文。
 
 **v0.1 · 个人项目，适合本机单人使用。** 已在 Windows 验证页面和检索索引，双路审核仍在试验中。项目与 FastAPI 官方无隶属关系。
@@ -105,3 +107,10 @@ Windows 需要 **64 位 Python 3.11 或 3.12**，建议至少 8 GB 内存和 6 G
 - 页面使用期间，后端每隔至少 6 小时检查一次 [GitHub Releases](https://github.com/Stviat/fastapi-docs-qa/releases)。发现高于安装版的正式版本时提示，不自动安装。
 
 本项目自身尚未指定许可证。FastAPI 文档和源码采用 [MIT](corpus/FASTAPI_LICENSE.txt)。另见[资料来源](corpus/NOTICE.md)、[第三方声明](THIRD_PARTY_NOTICES.txt)和[依赖许可证](THIRD_PARTY_LICENSES.txt)。
+## 本轮评测补充
+
+新增 [52题冻结评测集与复现入口](evaluation/README.md)，分别核对检索证据覆盖、答案、引用及审核改坏情况。未完成的生成与人工评分不计为准确率。
+
+## 可靠性与评测补充
+
+[2026-12-10 第二轮实现、实验结果与适用边界](docs/optimization-round2-20261210.md)。

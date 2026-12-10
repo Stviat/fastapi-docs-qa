@@ -63,6 +63,7 @@ def markdown(job):
     blocks = [f"# {job['question']}", f"状态：{job['status']}",
         f"回答模型：{job.get('answer_model', '未记录')}；审核模型：{job.get('review_model', '未记录')}；审核推理强度：{job.get('review_effort') or '接口默认'}",
         f"API 地址：{job.get('provider_base_url', '未记录')}",
+        f"审核方式：{job.get('review_mode', 'full')}；调用记录：{json.dumps(job.get('review_budget'), ensure_ascii=False)}",
         '## 实际上下文', job.get('context') or '尚未检索完成',
         '## 首次回答', job.get('draft') or '尚未返回']
     for stage in ('A', 'B', 'merge'):
@@ -80,6 +81,7 @@ class Question(BaseModel):
     answer_model: str = Field(min_length=1, max_length=256)
     review_model: str = Field(min_length=1, max_length=256)
     review_effort: str | None = Field(default=None, max_length=32)
+    review_mode: str = Field(default='full', pattern=r'^(bounded|full)$')
     provider_config_id: str = Field(min_length=1, max_length=64)
 
 
@@ -253,7 +255,7 @@ def create_app(engine=None, state_dir=None, autostart=True, catalog=None):
         with submit_lock:
             old = store.get(job_id)
             if old:
-                if old['question'] != question or any(old.get(k)!=getattr(body,k) for k in ('answer_model','review_model','review_effort','provider_config_id')):
+                if old['question'] != question or any(old.get(k)!=getattr(body,k) for k in ('answer_model','review_model','review_effort','provider_config_id')) or old.get('review_mode','full')!=body.review_mode:
                     raise HTTPException(409, '重复请求编号与原问题不一致')
                 return old
             live_health=get_health()
@@ -269,6 +271,7 @@ def create_app(engine=None, state_dir=None, autostart=True, catalog=None):
                 'created_at':time.time(), 'draft':'', 'final':None, 'sources':[], 'context':'', 'review':{}, 'live':True,
                 'answer_model':body.answer_model, 'review_model':body.review_model,
                 'review_effort':body.review_effort, 'provider_config_id':provider['config_id'],
+                'review_mode':body.review_mode,
                 'provider_base_url':provider['base_url'], 'answer_model_info':answer_meta, 'review_model_info':review_meta}
             store.put(job)
             executor.submit(execute, job)
