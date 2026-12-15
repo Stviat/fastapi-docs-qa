@@ -22,7 +22,7 @@ STATES = {
 }
 HELP = """直接输入公开技术问题。/auto 按需补排和审核，每题 1–4 次 API 请求。
 /fast   只取快速检索与初答，每题 1 次
-/auto   恢复自适应方案
+/auto   恢复按需重排和审核
 /check  对上一份未审核的初答单独复核，最多再调用 3 次，不重新生成初答
 /source S2  查看当前问题的第 2 条证据原文
 /help   命令说明      /exit   退出"""
@@ -136,7 +136,7 @@ class Session:
 
 
 def interactive(mode="auto"):
-    print("FastAPI 文档问答 · DeepSeek 自适应版")
+    print("FastAPI 文档问答")
     print(
         "每题将问题和公开片段发往 DeepSeek，审核时还发送相应初答与意见。按调用计费，请勿输入隐私或密钥。"
     )

@@ -5,7 +5,7 @@ import argparse
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="python -m adaptive_qa", description="FastAPI 文档问答 · DeepSeek 自适应检索与按需审核"
+        prog="python -m adaptive_qa", description="FastAPI 文档问答"
     )
     parser.add_argument("--fast", action="store_true", help="启动时只生成初答，每题一次 API 请求")
     args = parser.parse_args()
