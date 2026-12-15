@@ -1,0 +1,108 @@
+{
+  "model": "deepseek-flash",
+  "requests": 123,
+  "tokens": 787381,
+  "all_http_200": true,
+  "case_ids": [
+    "E001",
+    "E007",
+    "E013",
+    "E015",
+    "E019",
+    "E025",
+    "E031",
+    "E037",
+    "E041",
+    "E042",
+    "E043",
+    "E046",
+    "E047",
+    "E052",
+    "N001",
+    "N002",
+    "N003",
+    "N004",
+    "N005",
+    "N006",
+    "N007",
+    "N008",
+    "N009",
+    "N010",
+    "N011",
+    "N012",
+    "N013",
+    "N014",
+    "N015",
+    "N016"
+  ],
+  "reused_fast_drafts": 14,
+  "shared_drafts": 13,
+  "stages": {
+    "generation_and_first_review": {
+      "cases": 30,
+      "requests": 73,
+      "tokens": 432612,
+      "status": {
+        "skipped": 10,
+        "retained": 20
+      }
+    },
+    "checklist_review": {
+      "cases": 30,
+      "requests": 33,
+      "tokens": 238103,
+      "status": {
+        "skipped": 15,
+        "retained": 10,
+        "incomplete": 5
+      }
+    },
+    "format_retry": {
+      "cases": 5,
+      "requests": 14,
+      "tokens": 100715,
+      "status": {
+        "merged": 4,
+        "retained": 1
+      }
+    },
+    "scope_retry": {
+      "cases": 1,
+      "requests": 1,
+      "tokens": 9114,
+      "status": {
+        "merged": 1
+      }
+    },
+    "isolated_redraft": {
+      "cases": 1,
+      "requests": 1,
+      "tokens": 1652,
+      "status": {
+        "new_draft": 1
+      }
+    },
+    "smoke": {
+      "cases": 1,
+      "requests": 1,
+      "tokens": 5185,
+      "status": {
+        "skipped": 1
+      }
+    }
+  },
+  "format_retry_ids": [
+    "E041",
+    "N003",
+    "N008",
+    "N009",
+    "N011"
+  ],
+  "limitations": {
+    "sample": "14 selected original questions and all 16 new ones. Later stages revisit cases. Smoke is a separate request. Stage status describes execution only.",
+    "E019": "An overly broad response_class condition escaped review.",
+    "N008": "The merged draft still broadened endpoint scope to the router. The isolated redraft remains unreviewed.",
+    "N010": "Review missed a false claim that a yield example was missing.",
+    "N013": "The interpretation of the string null remained too conservative."
+  }
+}
